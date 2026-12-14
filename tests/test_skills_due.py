@@ -37,6 +37,14 @@ def test_builtin_skills_are_seeded_once_and_start_comes_first(hub):
     assert got["stamp"] == "cmsbot-write@1" and "check_draft" in got["body"] and "cmsbot-write@1" in got["use"]
 
 
+def test_short_video_skill_has_the_music_step_once():
+    body = next(s for s in skills.builtin() if s["name"] == "cmsbot-short-video")["body"]
+    assert body.count("Generate the music bed") == 1
+    assert body.index("generate_voiceover(item_id)") < body.index("generate_music(item_id)")
+    paragraphs = [p.strip() for p in body.split("\n\n") if len(p.strip()) > 80]
+    assert len(paragraphs) == len(set(paragraphs)), "a paragraph of the skill is repeated"
+
+
 def test_upgrade_refreshes_untouched_builtins_but_not_edited_ones(hub, monkeypatch):
     skills.save(hub, ADMIN, name="cmsbot-plan", description="Edited", body=BODY)
     monkeypatch.setattr(skills, "builtin", lambda: [{"name": "cmsbot-plan", "description": "New", "body": BODY + " v2"},

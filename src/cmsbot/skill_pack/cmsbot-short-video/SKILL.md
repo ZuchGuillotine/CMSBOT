@@ -50,10 +50,6 @@ Generate the music bed once the voiceover exists: `generate_music(item_id)` uses
 prompt and the voice's length. Instrumental only. Reuse the account's prompt; don't invent a new
 style per video. For the next video in a series, `generate_music(item_id, from_item_id=<earlier
 video>)` reuses that bed at no cost.
-Generate the music bed once the voiceover exists: `generate_music(item_id)` uses the project's music
-prompt and the voice's length. Instrumental only. Reuse the account's prompt; don't invent a new
-style per video. For the next video in a series, `generate_music(item_id, from_item_id=<earlier
-video>)` reuses that bed at no cost.
 
 ## 6. Assemble: one command
 Attach the files to the item by role, then render:
